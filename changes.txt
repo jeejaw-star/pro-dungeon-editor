@@ -1,0 +1,8 @@
+V 1.0 [done]:
+Room generation, groups of dungeons, interface with view and reload dungeon
+V 1.1 [done]:
+added reload room to commands, save and load functionality
+V1.2 [done]:
+added -load/-l and help command line args
+V1.3 [done]:
+added very basic testing functionality
