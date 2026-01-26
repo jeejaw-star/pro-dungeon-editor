@@ -17,6 +17,7 @@ class Room():
         else:
             self.item1=item1
             self.item2=item2
+            self.items1=[item1,item2]
             self.monster=monster
             self.exits=exits
         
@@ -64,6 +65,12 @@ class Room():
             return f"Room with a {self.item1} and a {self.item2} in it, {int(self.monster)} monster(s) and {self.exits} exit(s)"
         else:
             return f"Room with {self.item1} in it, {int(self.monster)} monster(s) and {self.exits} exit(s)"
+    def change_item(self, old_item, new_item):
+        item=self.items1.index(old_item)
+        if item == 0:
+            self.item1=new_item
+        else:
+            self.item2=new_item
 class Dungeon():
     def __init__(self,name,view_logs=False,load_file=None):
         if load_file:
@@ -141,3 +148,8 @@ class Dungeon():
                 return
             else:
                 print("You can't do that.")
+    def change_item(self):
+        room = int(input("What room has the item you want to change?"))-1
+        item1=input("What item do you want to change?")
+        item2=input("What do you want to change it to?")
+        self.rooms[room].change_item(item1,item2)
