@@ -4,7 +4,7 @@ if sys.argv[1] == "-load" or sys.argv[1] == "-l":
     load_file=sys.argv[2]
 else:
     load_file=None
-if sys.argv[1] == "help" or sys.argv[1] == "h":
+if sys.argv[1] == "-help" or sys.argv[1] == "-h":
     print("How to use pdc:")
     print("Type pdc load <name> to load a dungeon")
     print("Type pdc to launch")
