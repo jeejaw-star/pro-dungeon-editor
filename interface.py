@@ -1,15 +1,18 @@
 import generator,sys,random
 names=["Dungeon","Temple of Cats","Ocean Dungeon","Evil Castle","Forest Dungeon"]
-if sys.argv[1] == "-load" or sys.argv[1] == "-l":
-    load_file=sys.argv[2]
-else:
-    load_file=None
-if sys.argv[1] == "help" or sys.argv[1] == "h":
-    print("How to use pdc:")
-    print("Type pdc load <name> to load a dungeon")
-    print("Type pdc to launch")
-    print("You can view dungeon, reload dungeon, quit, reload room, save dungeon, and load dungeon.")
-    sys.exit()
+try:
+    if sys.argv[1] == "-load" or sys.argv[1] == "-l":
+        load_file=sys.argv[2]
+    else:
+        load_file=None
+    if sys.argv[1] == "help" or sys.argv[1] == "h":
+        print("How to use pdc:")
+        print("Type pdc load <name> to load a dungeon")
+        print("Type pdc to launch")
+        print("You can view dungeon, reload dungeon, quit, reload room, save dungeon, and load dungeon.")
+        sys.exit()
+except:
+    pass
 y=input("Do you want to see the logs?\n")
 if y == "no":
     view_logs=False
@@ -39,3 +42,5 @@ while True:
         print("Loaded!")
     elif x == "test dungeon":
         dungeon.test()
+    elif x == "change item in room":
+        dungeon.change_item()
